@@ -1,61 +1,21 @@
-# PagesMi - Визуальный конструктор сайтов 🚀
+# PagesMi
 
-**PagesMi** — это современный WYSIWYG-редактор для создания персональных сайтов без навыков программирования. Проект разработан в рамках курсовой работы по дисциплине "Технологии прикладного программирования".
+[Открыть конструктор](https://pagesmi.kondrashov-m.ru/)　·　[Курсовая работа](Курсовой_Проект_Кондрашов_М_И_241_335.pdf)
 
-![React](https://img.shields.io/badge/React-18.3.1-%2361DAFB)
-![TypeScript](https://img.shields.io/badge/TypeScript-5.0-%233178C6)
-![Next.js](https://img.shields.io/badge/Next.js-15.3.5-%23000000)
-![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-3.4.1-%2306B6D4)
-![Node.js](https://img.shields.io/badge/Node.js-18.3.1-%23339933)
-![Status](https://img.shields.io/badge/Status-✅%20Завершен-success)
+В PagesMi можно собрать страницу из блоков, поменять их расположение и выгрузить результат в HTML.
 
-<a href="https://github.com/kondrashov-m/pagesmi-course-project/blob/main/Курсовой_Проект_Кондрашов_М_И_241_335.pdf" target="_blank">
-  <img src="https://img.shields.io/badge/📚-Ознакомиться_с_работой-8A2BE2" alt="Ознакомиться с курсовой работой" height="300">
-</a>
+Проект вырос из курсовой работы по дисциплине «Технологии прикладного программирования».
 
-## ✨ Возможности
+## Работа с v2
 
-- 🎯 **Визуальное редактирование** - интуитивный интерфейс перетаскивания
-- 🎨 **8 типов элементов** - заголовки, текст, изображения, кнопки, контейнеры и другие
-- 💾 **Экспорт в HTML** - генерация чистого, валидного кода
-- ⏪ **История действий** - система undo/redo до 100 операций
-- 👨‍💼 **Админ-панель** - управление пользователями и проектами
-- 📱 **Адаптивный дизайн** - работает на всех устройствах
-- 🔐 **Безопасность** - скрытая активация админ-панели
-- 🤖 **AI-ассистент** - генерация контента через Genkit (в разработке)
+Интерфейс написан на Next.js и TypeScript. За вход отвечает NextAuth, данные пользователей хранятся в PostgreSQL на Neon.
 
-## 🎉 Статус проекта
-
-✅ **Завершен** - все основные функции реализованы и протестированы. Проект успешно защищен в качестве курсовой работы.
-
-## 🛠 Технологический стек
-
-- **Frontend:** React 18.3.1, TypeScript 5, Next.js 15.3.5, Tailwind CSS 3.4.1
-- **UI Components:** Radix UI, Lucide React, Recharts
-- **Forms & Validation:** React Hook Form 7.54.2, Zod 3.24.2
-- **State Management:** TanStack React Query 5.66.0
-- **AI Integration:** Genkit 1.8.0, @genkit-ai/googleai 1.8.0
-- **Backend:** Next.js API Routes, JSON Web Tokens 9.0.2
-- **Build Tools:** TypeScript 5, PostCSS 8
-- **Development:** Node.js 18.3.1+, npm 11.6.2+
-
-## 🚀 Быстрый старт
-
-### Системные требования
-- Node.js 18.17 или выше
-- npm 11.x или выше
-
-### Установка и запуск
-
-```bash
-# Клонирование репозитория
-git clone https://github.com/kondrashov-m/pagesmi-course-project.git
-
-# Переход в директорию проекта
+```sh
+git clone --branch v2 https://github.com/kondrashov-m/pagesmi-course-project.git
 cd pagesmi-course-project
+npm ci
+```
 
-# Установка зависимостей
-npm install
+Для разработки используй отдельную базу данных и локальные настройки NextAuth. Команды запуска собраны в [ЗАПУСК.md](ЗАПУСК.md).
 
-# Запуск в режиме разработки
-npm run dev
+[Исходники](src/) · [Команды проекта](package.json) · [Исходная версия](https://github.com/kondrashov-m/pagesmi-course-project/tree/main)
