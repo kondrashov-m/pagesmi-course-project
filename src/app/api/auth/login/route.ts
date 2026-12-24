@@ -1,5 +1,5 @@
 
-import { signIn } from '@/lib/auth-config';
+
 import { authenticateUser } from '@/lib/auth';
 import { NextRequest, NextResponse } from 'next/server';
 

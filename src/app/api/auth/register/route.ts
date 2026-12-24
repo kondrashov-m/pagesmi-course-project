@@ -1,48 +1,6 @@
 
-import { createUser, findUserByEmail } from '@/lib/auth';
+import { createUser } from '@/lib/auth';
 import { NextRequest, NextResponse } from 'next/server';
-
-export async function GET(req: NextRequest) {
-  try {
-    const { searchParams } = new URL(req.url);
-    const email = searchParams.get('email') || 'test@example.com';
-    const password = searchParams.get('password') || 'password';
-    const displayName = searchParams.get('name') || 'Test User';
-
-    // Check if user already exists
-    if (findUserByEmail(email)) {
-      return NextResponse.json(
-        { 
-          error: 'User already exists',
-          email,
-          message: 'Этот пользователь уже создан'
-        },
-        { status: 409 }
-      );
-    }
-
-    const newUser = await createUser(email, password, displayName);
-    
-    return NextResponse.json({
-      success: true,
-      message: `Пользователь ${email} успешно создан`,
-      user: newUser,
-      credentials: {
-        email,
-        password
-      }
-    }, { status: 201 });
-  } catch (error: any) {
-    console.error('Error creating user:', error);
-    return NextResponse.json(
-      { 
-        error: error.message || 'Ошибка при создании пользователя',
-        success: false
-      },
-      { status: 500 }
-    );
-  }
-}
 
 export async function POST(req: NextRequest) {
   try {
@@ -64,14 +22,6 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    // Check if user exists
-    if (findUserByEmail(email)) {
-      return NextResponse.json(
-        { error: 'User already exists' },
-        { status: 409 }
-      );
-    }
-
     // Create user
     const user = await createUser(email, password, displayName);
 
@@ -80,6 +30,7 @@ export async function POST(req: NextRequest) {
       { status: 201 }
     );
   } catch (error) {
+    if ((error as {code?: string}).code === '23505') return NextResponse.json({error:'User already exists'}, {status:409});
     console.error('Registration error:', error);
     return NextResponse.json(
       { error: 'Internal server error' },

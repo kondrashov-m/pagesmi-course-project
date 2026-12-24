@@ -1,10 +1,15 @@
+import { getServerSession } from 'next-auth';
+import { authOptions } from '@/lib/auth-config';
 
 import { NextResponse } from 'next/server';
 import { getAllUsers, createUser, updateUser as updateUserAuth, deleteUser as deleteUserAuth, hashPassword } from '@/lib/auth';
 
 export async function GET() {
+  const session = await getServerSession(authOptions);
+  if (!session?.user?.id || session.user.id !== process.env.PAGESMI_ADMIN_ID)
+    return NextResponse.json({error:'Forbidden'}, {status:403});
   try {
-    const users = getAllUsers();
+    const users = await getAllUsers();
     // Возвращаем без паролей для безопасности
     const safeUsers = users.map(user => ({
       id: user.id,
@@ -21,6 +26,9 @@ export async function GET() {
 }
 
 export async function POST(request: Request) {
+  const session = await getServerSession(authOptions);
+  if (!session?.user?.id || session.user.id !== process.env.PAGESMI_ADMIN_ID)
+    return NextResponse.json({error:'Forbidden'}, {status:403});
   try {
     const body = await request.json();
     const { username, email, password } = body;
@@ -48,6 +56,9 @@ export async function POST(request: Request) {
 }
 
 export async function PATCH(request: Request) {
+  const session = await getServerSession(authOptions);
+  if (!session?.user?.id || session.user.id !== process.env.PAGESMI_ADMIN_ID)
+    return NextResponse.json({error:'Forbidden'}, {status:403});
   try {
     const body = await request.json();
     const { id, password } = body;
@@ -69,6 +80,9 @@ export async function PATCH(request: Request) {
 }
 
 export async function DELETE(request: Request) {
+  const session = await getServerSession(authOptions);
+  if (!session?.user?.id || session.user.id !== process.env.PAGESMI_ADMIN_ID)
+    return NextResponse.json({error:'Forbidden'}, {status:403});
   try {
     const { searchParams } = new URL(request.url);
     const id = searchParams.get('id');
