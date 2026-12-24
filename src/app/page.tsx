@@ -65,14 +65,14 @@ function LandingPageContent() {
   return (
     <motion.div
       className="min-h-screen flex flex-col bg-gradient-to-br from-slate-950 via-slate-900 to-slate-950"
-      initial="hidden"
+      initial={false}
       animate="visible"
       variants={containerVariants}
     >
       {/* Animated background */}
       <motion.div
         className="absolute inset-0 overflow-hidden pointer-events-none"
-        initial={{ opacity: 0 }}
+        initial={false}
         animate={{ opacity: 1 }}
         transition={{ duration: 2 }}
       >
@@ -105,7 +105,7 @@ function LandingPageContent() {
       {/* Language Switcher */}
       <motion.div
         className="absolute top-4 right-4 z-20"
-        initial={{ opacity: 0, y: -20 }}
+        initial={false}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6, delay: 0.3 }}
       >

@@ -11,7 +11,7 @@ function LoginPageContent() {
   return (
     <motion.div
       className="min-h-screen flex flex-col bg-gradient-to-br from-slate-950 via-slate-900 to-slate-950"
-      initial={{ opacity: 0 }}
+      initial={false}
       animate={{ opacity: 1 }}
       transition={{ duration: 0.6 }}
     >
@@ -46,7 +46,7 @@ function LoginPageContent() {
       {/* Language Switcher */}
       <motion.div
         className="absolute top-4 right-4 z-20"
-        initial={{ opacity: 0, y: -20 }}
+        initial={false}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6, delay: 0.3 }}
       >
