@@ -19,3 +19,5 @@ npm ci
 Для разработки используй отдельную базу данных и локальные настройки NextAuth. Команды запуска собраны в [ЗАПУСК.md](ЗАПУСК.md).
 
 [Исходники](src/) · [Команды проекта](package.json) · [Исходная версия](https://github.com/kondrashov-m/pagesmi-course-project/tree/main)
+
+<div align="center"><img width="148" height="34" alt="logo" src="https://github.com/user-attachments/assets/1ecfceb6-0999-4955-b38c-b66cd067c2c3" /></div>
